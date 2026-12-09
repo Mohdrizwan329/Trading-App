@@ -211,7 +211,7 @@ class _WatchlistScreenState extends State<WatchlistScreen>
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         content: Text(
-          '"${wl.name}" aur iske saare stocks hata diye jaayenge.',
+          '"${wl.name}" and all its stocks will be removed.',
           style: const TextStyle(color: Colors.white60, fontSize: 13),
         ),
         actions: [
@@ -564,8 +564,14 @@ class _WatchlistBody extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('$symbol removed from ${watchlist.name}'),
-          backgroundColor: AppColors.surface,
+          content: Text(
+            '$symbol removed from ${watchlist.name}',
+            style: const TextStyle(color: Colors.white),
+          ),
+          backgroundColor: const Color(0xFF2B2B2B),
+          duration: const Duration(seconds: 3),
+          // Snackbars with an action persist by default; let this one time out.
+          persist: false,
           behavior: SnackBarBehavior.floating,
           action: SnackBarAction(
             label: 'UNDO',
