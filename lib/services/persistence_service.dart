@@ -24,7 +24,7 @@ class PersistenceService {
   static List<Watchlist> defaultWatchlists() => [
     Watchlist(
       name: 'My Watchlist',
-      symbols: const ['RELIANCE', 'TCS', 'INFY', 'HDFCBANK'],
+      symbols: List.of(kSymbols), // all 10 stocks on the home screen
     ),
   ];
 

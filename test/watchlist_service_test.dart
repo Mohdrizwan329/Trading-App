@@ -14,6 +14,7 @@ void main() {
   test('first launch seeds one default watchlist', () async {
     final s = await loaded();
     expect(s.lists, hasLength(1));
+    expect(s.lists.single.symbols, hasLength(10));
   });
 
   test('create, rename, add, reorder and remove persist across restart',
